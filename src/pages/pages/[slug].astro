@@ -11,6 +11,9 @@ import { resolveBlogSiteIdentity } from "../../utils/site-identity";
 import "../../styles/prose.css";
 
 const slug = decodeSlug(Astro.params.slug);
+if (slug && Astro.url.pathname.startsWith("/pages/")) {
+	return Astro.redirect(`/${slug}/`, 301);
+}
 
 if (!slug) {
 	return Astro.rewrite("/404");

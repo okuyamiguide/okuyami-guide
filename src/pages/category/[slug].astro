@@ -50,18 +50,16 @@ const filteredPosts = posts.map((post) => ({
 }));
 ---
 
-<Base title={`${term.label} posts`} description={`All posts in ${term.label}`}>
+<Base title={`${term.label} posts`} description={`記事一覧 in ${term.label}`}>
 	<header class="band intro">
 		<div class="frame archive-intro">
 			<div class="archive-intro__text">
-				<p class="eyebrow">Category</p>
+				
 				<h1 class="intro__title">{term.label}</h1>
-				<p class="intro__lead">
-					{term.description || `Posts filed under ${term.label}, newest first.`}
-				</p>
+				
 			</div>
 			<a href="/posts" class="arrow-link">
-				All posts
+				記事一覧
 				<svg
 					viewBox="0 0 24 24"
 					fill="none"
@@ -83,12 +81,14 @@ const filteredPosts = posts.map((post) => ({
 			{
 				filteredPosts.length > 0 ? (
 					<>
-						<div class="post-grid">
+						<div class="post-list">
 							{filteredPosts.map(({ post, tags }) => (
 								<PostCard
 									post={post}
 									tags={tags.map((t) => ({ slug: t.slug, label: t.label }))}
-								/>
+								variant="row"
+								categoryLabel={term.label}
+							/>
 							))}
 						</div>
 						<Pagination
@@ -100,7 +100,7 @@ const filteredPosts = posts.map((post) => ({
 				) : (
 					<div class="empty-state">
 						<h2 class="empty-state__title">
-							{cursor ? "No more posts" : "Nothing here yet"}
+							{cursor ? "これ以上記事はありません" : "まだ記事がありません"}
 						</h2>
 						<p class="empty-state__text">
 							{cursor

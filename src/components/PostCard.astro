@@ -8,6 +8,7 @@ import { formatReadingTime, getReadingTime } from "../utils/reading-time";
 interface Props {
 	post: ContentEntry<InferCollectionData<"posts">>;
 	tags?: Array<{ slug: string; label: string }>;
+	categoryLabel?: string;
 	/** card: grid tile. feature: large split card. row: archive list item. */
 	variant?: "card" | "feature" | "row";
 	headingLevel?: 2 | 3;
@@ -18,13 +19,14 @@ interface Props {
 const {
 	post,
 	tags = [],
+	categoryLabel,
 	variant = "card",
 	headingLevel = 2,
 	priority = false,
 } = Astro.props;
 
 const Heading = `h${headingLevel}` as const;
-const href = `/posts/${post.id}`;
+const href = `/${post.id}/`;
 const titleId = `post-${variant}-${post.id}`;
 const title = post.data.title || "Untitled";
 const publishedAt = post.data.publishedAt ?? null;
@@ -41,6 +43,7 @@ const sizes = {
 
 <article class:list={["post", `post--${variant}`]}>
 	<a href={href} class="post__media" tabindex="-1" aria-hidden="true">
+		{categoryLabel && <span class="post__cat-label">{categoryLabel}</span>}
 		{
 			post.data.featured_image ? (
 				<div class="post__image" {...post.edit.featured_image}>
@@ -61,11 +64,11 @@ const sizes = {
 				{
 					publishedAt && (
 						<time datetime={publishedAt.toISOString()}>
-							{formatDate(publishedAt, "short")}
+							{`${publishedAt.getFullYear()}.${String(publishedAt.getMonth()+1).padStart(2,"0")}.${String(publishedAt.getDate()).padStart(2,"0")}`}
 						</time>
 					)
 				}
-				<span>{readingTime}</span>
+				
 			</span>
 			<Heading class="post__title" id={titleId} {...post.edit.title}>
 				{title}

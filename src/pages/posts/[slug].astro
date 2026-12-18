@@ -18,6 +18,9 @@ import { resolveBlogSiteIdentity } from "../../utils/site-identity";
 import "../../styles/prose.css";
 
 const slug = decodeSlug(Astro.params.slug);
+if (slug && Astro.url.pathname.startsWith("/posts/")) {
+	return Astro.redirect(`/${slug}/`, 301);
+}
 
 if (!slug) {
 	return Astro.rewrite("/404");
@@ -72,6 +75,12 @@ const readingTime = getReadingTime(post.data.content);
 // This post's tags are already hydrated onto the entry by getEmDashEntry —
 // no extra query needed.
 const tags = post.data.terms?.tag ?? [];
+const categories = post.data.terms?.category ?? [];
+const { entries: allPosts } = await getEmDashCollection("posts", { orderBy: { published_at: "asc" }, limit: 100 });
+const idx = allPosts.findIndex((p) => p.id === post.id);
+const prevPost = idx > 0 ? allPosts[idx - 1] : null;
+const nextPost = idx >= 0 && idx < allPosts.length - 1 ? allPosts[idx + 1] : null;
+const fmt = (d) => d ? `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}` : "";
 
 // Fetch a few extra recent posts in case the current post is among them.
 const { entries: recentPosts, cacheHint: recentPostsCacheHint } =
@@ -126,57 +135,13 @@ const hasHeadings = (post.data.content ?? []).some(
 		<header class="intro post-header">
 			<div class="frame">
 				<div class="post-header__inner">
-					<a href="/posts" class="arrow-link back-link">
-						<svg
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="1.75"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-							aria-hidden="true"
-						>
-							<path d="M19 12H5"></path>
-							<path d="m12 19-7-7 7-7"></path>
-						</svg>
-						All posts
-					</a>
-					{
-						tags.length > 0 && (
-							<ul class="chips post-header__tags" aria-label="Tags">
-								{tags.map((t) => (
-									<li>
-										<a href={`/tag/${t.slug}`} class="chip">
-											{t.label}
-										</a>
-									</li>
-								))}
-							</ul>
-						)
-					}
 					<h1 class="intro__title post-header__title" {...post.edit.title}>
 						{post.data.title}
 					</h1>
-					{
-						post.data.excerpt && (
-							<p class="intro__lead post-header__lead" {...post.edit.excerpt}>
-								{post.data.excerpt}
-							</p>
-						)
-					}
-					<div class="post-header__meta">
-						<Byline bylines={bylines} layout="inline" max={2} size="md" />
-						<p class="post-header__dateline">
-							{
-								publishedAt && (
-									<time datetime={publishedAt.toISOString()}>
-										{publishDate}
-									</time>
-								)
-							}
-							<span>{readingTime} min read</span>
-						</p>
-					</div>
+					<p class="post-dates">
+						{publishedAt && <span>🕐 <time datetime={publishedAt.toISOString()}>{fmt(publishedAt)}</time></span>}
+						{post.data.updatedAt && <span>↻ <time datetime={post.data.updatedAt.toISOString()}>{fmt(post.data.updatedAt)}</time></span>}
+					</p>
 				</div>
 			</div>
 		</header>
@@ -199,109 +164,43 @@ const hasHeadings = (post.data.content ?? []).some(
 
 		<div class="band section">
 			<div class="frame post-layout">
-				<div class="post-meta">
-					<dl class="post-facts">
-						{
-							bylines.length > 0 && (
-								<div class="post-fact">
-									<dt class="eyebrow">
-										{bylines.length === 1 ? "Author" : "Authors"}
-									</dt>
-									<dd>
-										<Byline bylines={bylines} layout="list" />
-									</dd>
-								</div>
-							)
-						}
-						{
-							publishedAt && (
-								<div class="post-fact">
-									<dt class="eyebrow">Published</dt>
-									<dd>
-										<time datetime={publishedAt.toISOString()}>
-											{publishDate}
-										</time>
-									</dd>
-								</div>
-							)
-						}
-						<div class="post-fact">
-							<dt class="eyebrow">Reading time</dt>
-							<dd>{readingTime} min</dd>
-						</div>
-					</dl>
-				</div>
-
 				<div class="post-main">
+					{hasHeadings && (
+						<details class="toc-box" open data-toc>
+							<summary>もくじ [閉じる]</summary>
+							<ol data-toc-list></ol>
+						</details>
+					)}
 					<div class="prose" data-post-content>
 						<PortableText value={post.data.content} />
 					</div>
 
+					<div class="cat-tag-row">
+						{categories.map((c) => (<a class="cat-label" href={`/category/${c.slug}/`}>{c.label}</a>))}
+						{tags.map((t) => (<a class="tag-label" href={`/tag/${t.slug}/`}>🏷 {t.label}</a>))}
+					</div>
+					{otherPostsWithTags.length > 0 && (
+						<section aria-labelledby="related-title">
+							<h2 id="related-title" style="margin-top:2rem;color:var(--brown-band)">関連記事</h2>
+							<div class="related-card"><PostCard post={otherPostsWithTags[0].post} tags={otherPostsWithTags[0].tags} variant="row" headingLevel={3} /></div>
+						</section>
+					)}
+					<nav class="prev-next" aria-label="前後の記事">
+						{prevPost && <a href={`/${prevPost.id}/`}>&lt; {prevPost.data.title}</a>}
+						{nextPost && <a href={`/${nextPost.id}/`}>{nextPost.data.title} &gt;</a>}
+					</nav>
+					<p class="breadcrumb"><a href="/">ホーム</a>{categories[0] && <> &gt; <a href={`/category/${categories[0].slug}/`}>{categories[0].label}</a></>}</p>
 					<section class="post-comments" aria-labelledby="comments-title">
-						<h2 id="comments-title" class="eyebrow">Discussion</h2>
+						<h2 id="comments-title" class="eyebrow">コメント</h2>
 						<Comments collection="posts" contentId={post.data.id} threaded />
 						<CommentForm collection="posts" contentId={post.data.id} />
 					</section>
 				</div>
 
-				<div class="post-rail">
-					<nav
-						class="toc"
-						aria-labelledby="toc-title"
-						hidden={!hasHeadings}
-						data-toc
-					>
-						<h2 id="toc-title" class="eyebrow">On this page</h2>
-						<ol class="toc__list" data-toc-list></ol>
-					</nav>
-
-					<aside class="post-widgets" aria-labelledby="widgets-title">
-						<h2 id="widgets-title" class="sr-only">More from the blog</h2>
-						<WidgetArea name="sidebar" />
-					</aside>
-				</div>
 			</div>
 		</div>
 	</article>
 
-	{
-		otherPostsWithTags.length > 0 && (
-			<section class="band section" aria-labelledby="continue-reading">
-				<div class="frame related">
-					<div class="section-head">
-						<h2 id="continue-reading" class="section-head__title">
-							Continue reading
-						</h2>
-						<a href="/posts" class="arrow-link">
-							All posts
-							<svg
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="1.75"
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								aria-hidden="true"
-							>
-								<path d="M5 12h14" />
-								<path d="m12 5 7 7-7 7" />
-							</svg>
-						</a>
-					</div>
-					<div class="post-grid">
-						{otherPostsWithTags.map(({ post: p, tags: postTags }) => (
-							<PostCard
-								post={p}
-								tags={postTags}
-								variant="card"
-								headingLevel={3}
-							/>
-						))}
-					</div>
-				</div>
-			</section>
-		)
-	}
 
 	<script>
 		// Build the table of contents from the body's h2/h3 headings
