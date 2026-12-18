@@ -595,3 +595,10 @@ img { border: none !important; outline: none !important; box-shadow: none !impor
 .rakuten-ad > div > a { display: inline-block; color: #fff !important; font-size: 13px; font-weight: 500; line-height: 1; padding: 10px 20px; border-radius: 16px; text-decoration: none; }
 .rakuten-ad > div > a[href*="rakuten"] { background-color: #bf0000; }
 .rakuten-ad > div > a[href*="yahoo"] { background-color: #ff0033; }
+
+/* 本文画像の中央寄せ（元サイト aligncenter 再現） */
+.prose figure, .prose .emdash-image { text-align: center; margin-inline: auto; }
+.prose figure img, .prose .emdash-image img { display: block; margin-inline: auto; }
+.prose figcaption { text-align: center; }
+.prose .rakuten-ad { text-align: center; }
+.prose .rakuten-ad > a { display: inline-block; }
