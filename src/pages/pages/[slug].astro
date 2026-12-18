@@ -40,9 +40,7 @@ const seo = getSeoMeta(page, {
 	content={{ collection: "pages", id: page.data.id, slug }}
 >
 	<article class="page">
-		<header class="page__header">
-			<h1 class="page__title" {...page.edit.title}>{page.data.title}</h1>
-		</header>
+		{/* 元サイトは固定ページ全件タイトル非表示（no-page-title） */}
 		<div class="prose page__body" {...page.edit.content}>
 			<PortableText value={page.data.content} />
 		</div>
