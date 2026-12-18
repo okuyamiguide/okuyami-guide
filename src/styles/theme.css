@@ -606,3 +606,24 @@ img { border: none !important; outline: none !important; box-shadow: none !impor
 .prose figcaption { text-align: center; }
 .prose .rakuten-ad { text-align: center; }
 .prose .rakuten-ad > a { display: inline-block; }
+
+/* caption付き費用表（⑮等。取り込みでインラインstyleとrowspanが落ちたため復活） */
+.prose table:has(> caption) { border-collapse: collapse; width: 100%; max-width: 640px; margin: 0 auto; font-size: 15px; line-height: 1.6; }
+.prose table:has(> caption) caption { text-align: center; font-weight: bold; padding-bottom: 8px; caption-side: top; }
+.prose table:has(> caption) :is(th, td) { border: 1px solid #ccc; padding: 6px 10px; background: none; color: inherit; }
+.prose table:has(> caption) thead tr { background: #f2f2f2; }
+.prose table:has(> caption) thead th { text-align: left; }
+.prose table:has(> caption) thead th:nth-child(n+3) { text-align: right; white-space: nowrap; }
+.prose table:has(> caption) thead th:first-child { white-space: nowrap; }
+.prose table:has(> caption) tbody th { text-align: left; vertical-align: top; white-space: nowrap; }
+.prose table:has(> caption) tbody td:nth-last-child(-n+2) { text-align: right; white-space: nowrap; }
+/* 小計・総額行（最後のセルに金額が入る行） */
+.prose table:has(> caption) tbody tr:has(> td:last-child:not(:empty)) { background: #fafafa; }
+.prose table:has(> caption) tbody tr:has(> td:last-child:not(:empty)) td:first-child { font-weight: bold; }
+.prose table:has(> caption) tbody tr:has(> td:last-child:not(:empty)) td:nth-last-child(2) { border-top: 3px solid #222; }
+.prose table:has(> caption) tbody tr:has(> td:last-child:not(:empty)) td:last-child { font-weight: bold; }
+/* 区分の区切り（2つ目以降の区分行・総額行） */
+.prose table:has(> caption) tbody tr:has(> th):not(:first-child) :is(th, td) { border-top: 2px solid #888; }
+.prose table:has(> caption) tbody tr:last-child { background: #f2f2f2; }
+.prose table:has(> caption) tbody tr:last-child :is(th, td) { padding-top: 8px; padding-bottom: 8px; }
+.prose table:has(> caption) tbody tr:last-child td:last-child { border-bottom: 6px double #222; font-size: 1.1em; }

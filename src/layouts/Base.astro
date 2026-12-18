@@ -1334,6 +1334,22 @@ const year = new Date().getFullYear();
 				searchInput.focus();
 			});
 		</script>
+		<script is:inline>
+			// 取り込みで落ちた表のrowspan復活：見出し列数よりセルが少ない行が続く場合、
+			// 直前の行の先頭thにrowspanを設定して列のずれを直す
+			document.querySelectorAll("table:has(> caption)").forEach(function (table) {
+				var cols = table.querySelectorAll("thead th").length;
+				if (!cols) return;
+				var rows = Array.from(table.querySelectorAll("tbody tr"));
+				rows.forEach(function (row, i) {
+					var th = row.querySelector(":scope > th:first-child");
+					if (!th || row.cells.length !== cols) return;
+					var span = 1;
+					for (var j = i + 1; j < rows.length && rows[j].cells.length === cols - 1; j++) span++;
+					if (span > 1) th.rowSpan = span;
+				});
+			});
+		</script>
 		<EmDashBodyEnd page={pageCtx} />
 	</body>
 </html>
