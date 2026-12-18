@@ -222,49 +222,53 @@ body .site-footer .site-footer__icon { display: block; flex: none; }
 .emdash-cover h1 { color: #3b2c22; font-size: clamp(1.3rem, 3vw, 1.7rem); line-height: 1.5; text-align: center; margin: 0; }
 .emdash-cover p { margin: 0; }
 /* 元サイトのカスタムCSS移植（目次・リンク集・免責・プライバシー・スマホ専用メニュー等） */
-.pp-hero {background: var(--brown-dark);
-  color: var(--cream);
+.pp-hero {background: #4a3728;
+  color: #f3e9dc;
   padding: 4rem 1.5rem 3rem;
   text-align: center;
   border-radius: 8px;}
 .pp-hero-eyebrow {font-size: 13px;
-  color: var(--beige);
+  color: #e8d5bd;
   letter-spacing: 0.05em;
   margin: 0 0 0.75rem;}
 .pp-hero h1 {margin: 0;
+  background: transparent;
+  color: #f3e9dc;
   font-size: clamp(28px, 5vw, 40px);
   font-weight: 600;
   letter-spacing: 0.02em;}
 .pp-container {max-width: 720px;
   margin: 0 auto;
   padding: 0 1.5rem;
-  background: var(--page-bg);}
+  background: #faf5ee;
+  color: #4a3b2c;}
 .pp-container-top {padding-top: 3rem;}
 .pp-container-bottom {padding-bottom: 5rem;}
 .pp-lead {font-size: 15px;
-  color: var(--brown-mid);
-  border-left: 3px solid var(--beige);
+  color: #6b5744;
+  border-left: 3px solid #e8d5bd;
   padding-left: 1rem;
   margin-bottom: 3rem;}
 .pp-container section {margin-bottom: 2.75rem;}
 .pp-container h2 {font-size: 19px;
-  color: var(--brown-dark);
-  border-bottom: 1px solid var(--beige);
+  background: transparent;
+  color: #4a3728;
+  border-bottom: 1px solid #e8d5bd;
   padding-bottom: 0.6rem;
   margin-bottom: 1rem;
   font-weight: 600;}
 .pp-container p {margin: 0 0 1rem; font-size: 15.5px;}
 .pp-container ul {margin: 0 0 1rem; padding-left: 1.4rem;}
 .pp-container li {margin-bottom: 0.4rem; font-size: 15.5px;}
-.pp-container a {color: var(--brown-mid);
+.pp-container a {color: #6b5744;
   text-decoration: underline;
   text-underline-offset: 2px;}
-.pp-container a:hover {color: var(--brown-dark);}
+.pp-container a:hover {color: #4a3728;}
 .pp-date-block {margin-top: 3rem;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--beige);
+  border-top: 1px solid #e8d5bd;
   font-size: 13px;
-  color: var(--brown-soft);
+  color: #a68f74;
   text-align: right;}
 @media (max-width: 480px) {
 .pp-hero { padding: 3rem 1.25rem 2.25rem; }
