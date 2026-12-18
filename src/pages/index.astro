@@ -19,7 +19,7 @@ const { siteTitle, siteTagline } = resolveBlogSiteIdentity(await getSiteSettings
 	content={page ? { collection: "pages", id: page.data.id, slug: "saitomap" } : undefined}
 >
 	{page ? (
-		<article class="page">
+		<article class="page page--saitomap">
 			{/* 元サイトは固定ページ全件タイトル非表示（no-page-title） */}
 			<div class="prose page__body" {...page.edit.content}>
 				<PortableText value={page.data.content} />

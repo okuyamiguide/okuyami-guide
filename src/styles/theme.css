@@ -631,3 +631,13 @@ img { border: none !important; outline: none !important; box-shadow: none !impor
 .prose table:has(> caption) tbody tr:last-child { background: #f2f2f2; }
 .prose table:has(> caption) tbody tr:last-child :is(th, td) { padding-top: 8px; padding-bottom: 8px; }
 .prose table:has(> caption) tbody tr:last-child td:last-child { border-bottom: 6px double #222; font-size: 1.1em; }
+
+/* 目次・リンク集のタイトル文字（元サイト fz-40px / fz-36px・中央寄せ。
+   取り込みで span と textAlign が落ちたため復活） */
+.page--saitomap .page__body > p:has(> strong:only-child),
+.page--link .page__body > p:has(> strong:only-child) { text-align: center; }
+.page--saitomap .page__body > p:has(> strong:only-child) > strong { font-size: 40px; line-height: 1.4; }
+.page--link .page__body > p:has(> strong:only-child) > strong { font-size: 36px; line-height: 1.4; }
+
+/* フッターアイコン: 高解像度版から縮小した画像を使い、白背景を外して縁をなじませる */
+.site-footer__icon { background: transparent; }
