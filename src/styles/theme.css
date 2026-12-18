@@ -571,3 +571,11 @@ body .site-footer .site-footer__icon { display: block; flex: none; }
 /* 画像の周りの四角い枠線を消す（2026-12-18 ユーザー希望） */
 :root { --color-media-outline: transparent; }
 img { border: none !important; outline: none !important; box-shadow: none !important; }
+
+/* 目次カテゴリー枠の復活（取り込みでdetails/summaryが落ちたため:hasで枠を付ける） */
+.emdash-html-block:has(> .toc-article-list) { border: 1px solid #c9b299; border-radius: 6px; margin-bottom: 12px; overflow: hidden; padding: 14px 18px 6px; font-weight: bold; }
+.emdash-html-block:has(> .toc-article-list) .toc-article-list { font-weight: normal; margin-top: 10px; border-top: 1px solid #e0d2bd; }
+.emdash-html-block:has(> .toc-article-list) .toc-article-list li { border-top: 1px solid #e8dcc8; }
+.emdash-html-block:has(> .toc-article-list) .toc-article-list li:first-child { border-top: 0; }
+.toc-category { border-color: #c9b299; }
+.toc-article-list li { border-top-color: #e8dcc8; }
