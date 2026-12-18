@@ -10,7 +10,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "astro build && npx emdash migrate --cloudflare-config cloudflare.config.ts --expected-target-fingerprint 82508ab233519ee5f37aedcc42b317cbe07bf5edc141f67acd36a50657ee8076 && cf deploy --prebuilt",
+    "deploy": "astro build && npx emdash migrate --cloudflare-config cloudflare.config.ts --expected-target-fingerprint 82508ab233519ee5f37aedcc42b317cbe07bf5edc141f67acd36a50657ee8076 --take-over-lock 1797561644266 && cf deploy --prebuilt",
     "typecheck": "astro check"
   },
   "dependencies": {
