@@ -121,8 +121,12 @@ a:where(:not([class*="emdash"])):hover { text-decoration: underline; }
 .prose { max-width: none; font-size: 1.0625rem; line-height: 1.9; color: #2e2119; }
 .prose > * + * { margin-block-start: 1.4em; }
 .prose h2 { background: var(--brown-band); color: #fff; font-size: 1.35rem; padding: 0.65rem 1rem; border-radius: 5px; margin-block-start: 2.4em; line-height: 1.5; }
-.prose h3 { color: var(--brown-band); font-size: 1.18rem; border-bottom: 2px solid var(--cream-deep); padding-bottom: 0.3rem; }
-.prose :is(h4, h5, h6) { color: var(--brown-band); font-size: 1.05rem; }
+.prose h3 { border-left: 7px solid var(--brown-band); border-right: 1px solid var(--brown-band); border-top: 1px solid var(--brown-band); border-bottom: 1px solid var(--brown-band); font-size: 22px; padding: 12px 20px; line-height: 1.25; }
+.prose :is(h4, h5, h6) { font-size: 20px; padding: 9px 10px; line-height: 1.25; }
+.prose h4 { border-top: 2px solid var(--brown-band); border-bottom: 2px solid var(--brown-band); }
+.prose h5 { border-bottom: 2px solid var(--brown-band); }
+.prose h6 { border-bottom: 1px solid var(--brown-band); }
+@media (max-width: 768px) { .prose h3 { font-size: 18px; } }
 .prose a:where(:not([class*="emdash"])) { color: var(--link-blue); text-decoration: none; }
 .prose a:hover { text-decoration: underline; }
 .prose img { margin-inline: auto; border-radius: 4px; }
