@@ -72,7 +72,7 @@ const [catResult, recentResult] = await Promise.all([
 ]);
 const CAT_ORDER = ["syodou","jyunbi","sougikasou","tetuduki","siyakusyogai","souzoku","kuyou","taiken"];
 const sideCats = [...catResult.data].filter((c:any)=>(c.count??0)>0).sort((a:any,b:any)=>CAT_ORDER.indexOf(a.slug)-CAT_ORDER.indexOf(b.slug));
-const sideNews = recentResult.entries;
+const sideNews = recentResult.entries.filter((p:any)=>!String(p.data.title).includes("知らない保険が見つかった話"));
 const fmtDate = (d:any)=> d ? `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,"0")}/${String(d.getDate()).padStart(2,"0")}` : "";
 const NAV = [
 	{label:"目次",url:"/saitomap/"},
