@@ -24,6 +24,25 @@ const { siteTitle, siteTagline } = resolveBlogSiteIdentity(await getSiteSettings
 			<div class="prose page__body" {...page.edit.content}>
 				<PortableText value={page.data.content} />
 			</div>
+			<script is:inline>
+				// 取り込みで落ちた目次カテゴリーの details/summary を表示側で復活させる。
+				// 元サイトどおり初期状態は開いている。
+				document
+					.querySelectorAll(".page__body .emdash-html-block > .toc-article-list")
+					.forEach((list) => {
+						const block = list.parentElement;
+						if (!block || !block.querySelector(":scope > .toc-count")) return;
+						const details = document.createElement("details");
+						details.className = "toc-category";
+						details.open = true;
+						const summary = document.createElement("summary");
+						while (block.firstChild && block.firstChild !== list) {
+							summary.append(block.firstChild);
+						}
+						details.append(summary, list);
+						block.replaceWith(details);
+					});
+			</script>
 		</article>
 	) : (
 		<h1>目次</h1>
