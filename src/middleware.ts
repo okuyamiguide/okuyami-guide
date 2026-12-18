@@ -9,10 +9,9 @@ export const onRequest = defineMiddleware(async (context, next) => {
 	const type = response.headers.get("content-type") || "";
 	if (!type.includes("text/html")) return response;
 	const html = await response.text();
-	const rewritten = html.replaceAll(
-		"https://okuyamiguide.com/wp-content/uploads/",
-		"/media/files/",
-	);
+	const rewritten = html
+		.replaceAll("https://okuyamiguide.com/wp-content/uploads/", "/media/files/")
+		.replaceAll("http://okuyamiguide.com/wp-content/uploads/", "/media/files/");
 	return new Response(rewritten, {
 		status: response.status,
 		headers: response.headers,
