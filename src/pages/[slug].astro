@@ -4,8 +4,8 @@ const slug = decodeSlug(Astro.params.slug);
 const RESERVED = new Set(["posts","pages","category","tag","search","rss.xml","404","_emdash","wp-content"]);
 if (!slug || RESERVED.has(slug)) return Astro.rewrite("/404");
 const post = await getEmDashEntry("posts", slug);
-if (post.entry) return Astro.rewrite(`/posts/${slug}`);
+if (post.entry) return Astro.rewrite(`/posts/${slug}?via=root`);
 const page = await getEmDashEntry("pages", slug);
-if (page.entry) return Astro.rewrite(`/pages/${slug}`);
+if (page.entry) return Astro.rewrite(`/pages/${slug}?via=root`);
 return Astro.rewrite("/404");
 ---
