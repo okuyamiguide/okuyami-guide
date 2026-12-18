@@ -94,7 +94,7 @@ a:where(:not([class*="emdash"])):hover { text-decoration: underline; }
 .side-cat li { display: flex; align-items: baseline; gap: 0.4rem; }
 .side-cat .dots { flex: 1; border-bottom: 1px dotted var(--color-border-strong); }
 .side-cat .count { color: var(--color-muted); font-size: 0.88rem; }
-.new-badge { background: var(--cream-deep); color: var(--brown-band); border-radius: 4px; padding: 0 0.35rem; font-size: 0.72rem; font-weight: 700; }
+.new-badge { display: inline-block; background: #c98a4b; color: #ffffff; border-radius: 10px; padding: 1px 6px; font-size: 10px; font-weight: 700; vertical-align: middle; transform: translateY(-1px); }
 .side-banner { display: block; text-align: center; border-radius: 6px; overflow: hidden; }
 .side-banner img { width: 100%; height: auto; }
 .note-banner { background: var(--brown-band); color: #fff; padding: 1.1rem 0.8rem; font-weight: 700; text-decoration: none; }
