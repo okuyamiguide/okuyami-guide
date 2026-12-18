@@ -187,7 +187,7 @@ const year = new Date().getFullYear();
 		<aside class="sidebar">
 			<form class="side-search" action="/search" method="get" role="search">
 				<input type="search" name="q" placeholder="サイト内を検索" aria-label="サイト内を検索" />
-				<button type="submit" aria-label="検索">🔍</button>
+				<button type="submit" aria-label="検索"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
 			</form>
 			<section class="side-box"><h2>お知らせ</h2>
 				<ul class="side-list side-news">
@@ -199,8 +199,8 @@ const year = new Date().getFullYear();
 				{sideCats.map((c:any)=>(<li><a href={`/category/${c.slug}/`}>{c.label}</a>{c.slug==="sougikasou" && <span class="new-badge">NEW</span>}<span class="dots"></span><span class="count">{c.count}件</span></li>))}
 				</ul></section>
 			<a class="side-banner note-banner" href="/note/">note.com<small>近日公開</small></a>
-			<div><p class="pr-label">PR</p><span class="side-banner"><img src="https://www22.a8.net/svt/bgt?aid=261124315128&wid=002&eno=01&mid=s00000027740001008000&mc=1" alt="PR" loading="lazy" /></span></div>
-			<div><p class="pr-label">PR</p><span class="side-banner"><img src="https://www23.a8.net/svt/bgt?aid=261123313718&wid=002&eno=01&mid=s00000027645001006000&mc=1" alt="PR" loading="lazy" /></span></div>
+			<div><p class="pr-label">PR</p><span class="side-banner pr-banner"><img src="https://www22.a8.net/svt/bgt?aid=261124315128&wid=002&eno=01&mid=s00000027740001008000&mc=1" alt="PR" loading="lazy" /></span></div>
+			<div><p class="pr-label">PR</p><span class="side-banner pr-banner"><img src="https://www23.a8.net/svt/bgt?aid=261123313718&wid=002&eno=01&mid=s00000027645001006000&mc=1" alt="PR" loading="lazy" /></span></div>
 		</aside>
 		</div>
 		<a href="#main" class="to-top" aria-label="トップへ戻る">∧</a>
@@ -825,7 +825,7 @@ const year = new Date().getFullYear();
 
 		<style>
 			.site-header {
-				position: sticky;
+				position: static;
 				top: 0;
 				z-index: 50;
 				background: color-mix(in srgb, var(--color-bg) 82%, transparent);
@@ -899,10 +899,10 @@ const year = new Date().getFullYear();
 			}
 
 			.brand__name {
-				max-width: 16rem;
-				overflow: hidden;
-				text-overflow: ellipsis;
-				white-space: nowrap;
+				max-width: none;
+				overflow: visible;
+				text-overflow: clip;
+				white-space: normal;
 			}
 
 			.brand__logo {
@@ -1138,16 +1138,17 @@ const year = new Date().getFullYear();
 			}
 
 			.site-footer__links a {
-				display: inline-flex;
+				display: flex;
 				align-items: center;
 				gap: var(--spacing-2);
 				font-size: var(--font-size-sm);
-				color: var(--color-text-secondary);
+				color: #fff;
 				text-decoration: none;
 			}
 
 			.site-footer__links a:hover {
-				color: var(--color-text);
+				color: #fff;
+				text-decoration: underline;
 			}
 
 			.site-footer__links svg {
@@ -1185,14 +1186,15 @@ const year = new Date().getFullYear();
 				display: flex;
 				flex-wrap: wrap;
 				align-items: center;
-				justify-content: space-between;
+				justify-content: center;
 				gap: var(--spacing-4);
 				padding-block: var(--spacing-5);
 			}
 
 			.site-footer__meta {
 				font-size: var(--font-size-xs);
-				color: var(--color-muted);
+				color: #fff;
+				text-align: center;
 			}
 
 			.site-footer__meta a {
@@ -1299,7 +1301,7 @@ const year = new Date().getFullYear();
 				}
 
 				.brand__name {
-					max-width: 9rem;
+					max-width: none;
 				}
 			}
 		</style>

@@ -168,3 +168,26 @@ a:where(:not([class*="emdash"])):hover { text-decoration: underline; }
 .chip { background: #fff; border: 1px solid var(--color-border-strong); box-shadow: none; border-radius: 4px; color: var(--brown-band); }
 .btn { background: var(--cream); color: var(--brown-band); border: 1px solid var(--color-border-strong); border-radius: 6px; }
 .btn:hover { background: var(--cream-deep); }
+
+/* 2026-12-18 レイアウト崩れ修正: テンプレート側スタイルとの競合対策 */
+body .site-header.site-header { position: static; background: var(--brown); backdrop-filter: none; }
+body .header-band .brand.brand { display: block; }
+body .header-band .brand__name.brand__name { display: block; max-width: none; overflow: visible; text-overflow: clip; white-space: normal; }
+.layout__main .post-header__title.post-header__title { max-width: none; text-align: center; margin-inline: auto; }
+.layout__main .post-dates { justify-content: center; }
+.layout__main .post-layout.post-layout { grid-template-columns: minmax(0, 1fr); }
+.layout__main .post-main.post-main { width: 100%; max-width: none; min-width: 0; }
+.layout__main .toc-box { width: min(390px, 100%); max-width: 390px; margin-inline: auto; }
+.layout__main .toc-box li { line-height: 1.7; }
+body .site-footer.site-footer, body .site-footer .site-footer__links a { color: #fff; }
+body .site-footer .site-footer__meta.site-footer__meta { color: #fff; text-align: center; }
+body .site-footer .site-footer__bottom-inner { justify-content: center; }
+body .site-footer .site-footer__icon { display: block; flex: none; }
+.sidebar { background: #fff; border-radius: 6px; padding: 1.2rem 1rem; align-content: start; }
+.side-search button { display: grid; place-items: center; min-width: 2.6rem; }
+.pr-banner { background: #fff; border: 1px solid var(--color-border-subtle); padding: 0.7rem; }
+.pr-banner img { display: block; width: 100%; height: auto; }
+.layout__main > h1 { text-align: center; color: var(--brown-band); font-size: 1.7rem; margin-bottom: 1.2rem; }
+.mokuji-cat { background: #fff; }
+.mokuji-cat a { padding: 0.85rem 1rem; line-height: 1.8; background: #fff; }
+.comment-note { color: var(--color-muted); font-size: 0.94rem; margin-top: 0.6rem; }

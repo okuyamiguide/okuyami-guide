@@ -8,7 +8,6 @@ import {
 	getSiteSettings,
 } from "emdash";
 import { Image, PortableText, WidgetArea } from "emdash/ui";
-import { Comments, CommentForm } from "emdash/ui/comments";
 import Base from "../../layouts/Base.astro";
 import Byline from "../../components/Byline.astro";
 import PostCard from "../../components/PostCard.astro";
@@ -188,8 +187,7 @@ const hasHeadings = (post.data.content ?? []).some(
 					<p class="breadcrumb"><a href="/">ホーム</a>{categories[0] && <> &gt; <a href={`/category/${categories[0].slug}/`}>{categories[0].label}</a></>}</p>
 					<section class="post-comments" aria-labelledby="comments-title">
 						<h2 id="comments-title" class="eyebrow">コメント</h2>
-						<Comments collection="posts" contentId={post.data.id} threaded />
-						<CommentForm collection="posts" contentId={post.data.id} />
+						<p class="comment-note">コメントは現在受け付けていません。</p>
 					</section>
 				</div>
 
@@ -264,13 +262,14 @@ const hasHeadings = (post.data.content ?? []).some(
 <style>
 	/* Header */
 	.post-header {
-		padding-block: clamp(2rem, 1.25rem + 3vw, 4rem)
-			clamp(2.5rem, 1.75rem + 2.5vw, 3.5rem);
+		padding-block: 0.5rem 0;
+		text-align: center;
 	}
 
 	.post-header__inner {
-		max-width: var(--content-width);
+		max-width: none;
 		margin-inline: auto;
+		text-align: center;
 	}
 
 	.back-link {
@@ -326,15 +325,16 @@ const hasHeadings = (post.data.content ?? []).some(
 
 	/* Featured image */
 	.post-hero {
-		padding-block: clamp(1rem, 0.5rem + 2vw, 2rem);
+		padding-block: 1rem 0;
 	}
 
 	.post-hero__media {
 		position: relative;
-		overflow: hidden;
-		aspect-ratio: 2 / 1;
-		border-radius: var(--radius-xl);
-		background: var(--color-fill);
+		overflow: visible;
+		aspect-ratio: auto;
+		border-radius: 0;
+		background: transparent;
+		text-align: center;
 	}
 
 	.post-hero__media::after {
@@ -348,10 +348,11 @@ const hasHeadings = (post.data.content ?? []).some(
 	}
 
 	.post-hero__media :global(img) {
-		width: 100%;
-		max-width: none;
-		height: 100%;
-		object-fit: cover;
+		width: min(220px, 100%);
+		max-width: 220px;
+		height: auto;
+		object-fit: contain;
+		margin-inline: auto;
 	}
 
 	/* Body: one reading column, widgets after the comments */
@@ -369,8 +370,9 @@ const hasHeadings = (post.data.content ?? []).some(
 	.post-main,
 	.post-rail {
 		width: 100%;
-		max-width: var(--content-width);
+		max-width: none;
 		margin-inline: auto;
+		min-width: 0;
 	}
 
 	.post-rail {
@@ -441,13 +443,8 @@ const hasHeadings = (post.data.content ?? []).some(
 		}
 
 		.post-layout {
-			grid-template-columns:
-				minmax(9rem, var(--meta-col-width))
-				minmax(36rem, var(--content-width))
-				minmax(10rem, var(--gutter-width));
+			grid-template-columns: minmax(0, 1fr);
 			align-items: start;
-			justify-content: space-between;
-			gap: var(--spacing-10) clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
 		}
 
 		.post-meta,
