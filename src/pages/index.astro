@@ -1,49 +1,33 @@
 ---
-import { getEmDashCollection, getTermsForEntries, getTaxonomyTermsWithCacheHint, getSiteSettings } from "emdash";
+import { getEmDashEntry, getSiteSettings } from "emdash";
+import { PortableText } from "emdash/ui";
 import Base from "../layouts/Base.astro";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
+import "../styles/prose.css";
 
-const [{ entries: posts, cacheHint }, catsResult, settings] = await Promise.all([
-	getEmDashCollection("posts", { orderBy: { published_at: "asc" }, limit: 100 }),
-	getTaxonomyTermsWithCacheHint("category", { includeCounts: true }),
-	getSiteSettings(),
-]);
-const { siteTitle, siteTagline } = resolveBlogSiteIdentity(settings);
+// 元サイトはトップ自体が固定ページ「目次」（/saitomap/ は / へ301）。
+// 手作りの目次ではなく、目次ページ本文をそのまま表示して見た目を統一する。
+const { entry: page, error, cacheHint } = await getEmDashEntry("pages", "saitomap");
+if (error) throw error;
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
-const catsByEntry = await getTermsForEntries("posts", posts.map((p) => p.data.id), "category");
-const ORDER = ["syodou","jyunbi","sougikasou","tetuduki","siyakusyogai","souzoku","kuyou","taiken"];
-const groups = ORDER.map((slug) => {
-	const term = catsResult.data.find((c) => c.slug === slug);
-	const items = posts.filter((p) => (catsByEntry.get(p.data.id) ?? []).some((t) => t.slug === slug));
-	return term && items.length ? { term, items } : null;
-}).filter(Boolean);
-const grouped = new Set(groups.flatMap((g) => g.items.map((p) => p.id)));
-const rest = posts.filter((p) => !grouped.has(p.id));
-const stripCat = (t) => t.replace(/^【[^】]+】/, "");
+const { siteTitle, siteTagline } = resolveBlogSiteIdentity(await getSiteSettings());
 ---
 
-<Base title={siteTitle} description={siteTagline}>
-	<h1>目　次</h1>
-	<div class="mokuji-intro">
-		<p>このブログでは、私が実際に経験したことだけを記録しています。亡くなった母を病院まで迎えに行き、葬儀、各種公的機関の手続き、相続などで提出した書類は自分で作成しました。一連の流れが簡単にわかるように、かつ細かい部分も書いていきます。</p>
-		<p><strong>※本サイトで紹介する葬儀の流れは、離檀済み・菩提寺なし・僧侶を呼ばず通夜も行わない簡素な形式で行ったものです。一般的な葬儀の流れと異なる点がありますので、あらかじめご了承ください。</strong></p>
-		<p>※当時から1年以上経過し、思い出しながら書いています。手続きの順番が前後している部分があるかもしれませんが、ご了承ください。</p>
-	</div>
-	{groups.map(({ term, items }) => (
-		<section class="mokuji-cat" id={term.slug === "taiken" ? "taiken" : undefined}>
-			<h2>{term.label}全{items.length}記事</h2>
-			<ul>
-				{items.map((p) => (
-					<li><a href={`/${p.id}/`}>{stripCat(p.data.title || "")}</a></li>
-				))}
-			</ul>
-		</section>
-	))}
-	{rest.length > 0 && (
-		<section class="mokuji-cat">
-			<h2>【体験談】</h2>
-			<ul>{rest.map((p) => (<li><a href={`/${p.id}/`}>{stripCat(p.data.title || "")}</a></li>))}</ul>
-		</section>
+<Base
+	title={siteTitle}
+	description={siteTagline}
+	content={page ? { collection: "pages", id: page.data.id, slug: "saitomap" } : undefined}
+>
+	{page ? (
+		<article class="page">
+			<header class="page__header">
+				<h1 class="page__title" {...page.edit.title}>{page.data.title}</h1>
+			</header>
+			<div class="prose page__body" {...page.edit.content}>
+				<PortableText value={page.data.content} />
+			</div>
+		</article>
+	) : (
+		<h1>目次</h1>
 	)}
-	<p class="mokuji-author">マヨ</p>
 </Base>
