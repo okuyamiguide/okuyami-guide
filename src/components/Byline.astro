@@ -21,20 +21,29 @@ const {
 
 const WHITESPACE = /\s+/;
 
-const people = bylines.map(({ byline, roleLabel }) => ({
-	name: byline.displayName,
-	role: roleLabel,
-	src: byline.avatarStorageKey
-		? (Astro.locals.emdash?.getPublicMediaUrl?.(byline.avatarStorageKey) ??
-			`/_emdash/api/media/file/${byline.avatarStorageKey.split("/").map(encodeURIComponent).join("/")}`)
-		: null,
-	initials: byline.displayName
-		.split(WHITESPACE)
-		.filter(Boolean)
-		.slice(0, layout === "list" ? 2 : 1)
-		.map((word) => [...word][0]?.toUpperCase() ?? "")
-		.join(""),
-}));
+// WordPressのユーザー名が著者名として取り込まれているため、表示上は著者名「マヨ」に置き換える
+const DISPLAY_NAME_OVERRIDES: Record<string, string> = {
+	ChocoToCustard: "マヨ",
+};
+
+const people = bylines.map(({ byline, roleLabel }) => {
+	const displayName =
+		DISPLAY_NAME_OVERRIDES[byline.displayName] ?? byline.displayName;
+	return {
+		name: displayName,
+		role: roleLabel,
+		src: byline.avatarStorageKey
+			? (Astro.locals.emdash?.getPublicMediaUrl?.(byline.avatarStorageKey) ??
+				`/_emdash/api/media/file/${byline.avatarStorageKey.split("/").map(encodeURIComponent).join("/")}`)
+			: null,
+		initials: displayName
+			.split(WHITESPACE)
+			.filter(Boolean)
+			.slice(0, layout === "list" ? 2 : 1)
+			.map((word) => [...word][0]?.toUpperCase() ?? "")
+			.join(""),
+	};
+});
 const shown = people.slice(0, max).map((person) => person.name);
 const hidden = people.slice(max).map((person) => person.name);
 ---
