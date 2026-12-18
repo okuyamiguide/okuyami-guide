@@ -15,13 +15,13 @@
 	--color-brand-hover: #432710;
 	--color-on-brand: #ffffff;
 	--color-brand-ring: rgb(74 46 32 / 0.18);
-	--font-body: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", YuGothic, Meiryo, sans-serif;
+	--font-body: "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
 	--font-heading: var(--font-body);
 	--font-mono: var(--font-body);
 	--font-weight-heading: 700;
 	--font-weight-display: 700;
-	--font-size-base: 1.0625rem;
-	--font-size-lg: 1.0625rem;
+	--font-size-base: 1.125rem;
+	--font-size-lg: 1.125rem;
 	--font-size-display: clamp(1.6rem, 1.2rem + 1.6vw, 2.1rem);
 	--leading-normal: 1.8;
 	--tracking-tight: 0;
@@ -48,7 +48,7 @@
 	--brown-soft: #8b6b4f;
 	--page-bg: #ffffff;
 }
-body { background: var(--color-bg); }
+body { background: var(--color-bg); font-family: var(--font-body); font-size: var(--font-size-base); font-weight: 500; line-height: 1.8; -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; }
 body::before { display: none; }
 a:where(:not([class*="emdash"])) { color: var(--link-blue); text-decoration: none; }
 a:where(:not([class*="emdash"])):hover { text-decoration: underline; }
