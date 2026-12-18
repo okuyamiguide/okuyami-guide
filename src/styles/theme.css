@@ -61,6 +61,10 @@ a:where(:not([class*="emdash"])):hover { text-decoration: underline; }
 .layout__main .band, .layout__main .section, .layout__main .intro { padding-block: 0; }
 @media (max-width: 1100px) { .layout { grid-template-columns: minmax(0, 1fr) 270px; gap: 1rem; } }
 @media (max-width: 768px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+/* 元サイトで1カラム（狭い）設定の固定ページ：本文欄860px・左右余白29px */
+.layout.layout--single { width: min(860px, calc(100% - 2rem)); grid-template-columns: minmax(0, 1fr); }
+.layout--single .layout__main { padding: 36px 29px; }
+@media (max-width: 768px) { .layout--single .layout__main { padding: 1.5rem 1rem; } }
 .site-header { position: static; background: var(--brown); border-bottom: 0; backdrop-filter: none; }
 .site-header::before, .site-header::after { display: none; }
 .site-header__inner { display: block; min-height: 0; padding: 0; border-inline: 0; }
