@@ -587,3 +587,11 @@ img { border: none !important; outline: none !important; box-shadow: none !impor
 .emdash-html-block:has(> .toc-article-list) .toc-article-list li:first-child { border-top: 0; }
 .toc-category { border-color: #c9b299; }
 .toc-article-list li { border-top-color: #e8dcc8; }
+
+/* 楽天・Yahooアフィリエイトボタン（取り込みでインラインstyleが落ちたため復活） */
+.rakuten-ad { text-align: center; }
+.rakuten-ad img { margin: 2px; max-width: 100%; height: auto; }
+.rakuten-ad > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px; }
+.rakuten-ad > div > a { display: inline-block; color: #fff !important; font-size: 13px; font-weight: 500; line-height: 1; padding: 10px 20px; border-radius: 16px; text-decoration: none; }
+.rakuten-ad > div > a[href*="rakuten"] { background-color: #bf0000; }
+.rakuten-ad > div > a[href*="yahoo"] { background-color: #ff0033; }
