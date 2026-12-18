@@ -170,9 +170,13 @@ a:where(:not([class*="emdash"])):hover { text-decoration: underline; }
 .cat-tag-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
 .cat-label { background: var(--brown-band); color: #fff; padding: 0.25rem 0.7rem; border-radius: 4px; font-size: 0.88rem; }
 .tag-label { background: #fff; border: 1px solid var(--color-border-strong); color: var(--brown-band); padding: 0.25rem 0.7rem; border-radius: 4px; font-size: 0.88rem; }
-.prev-next { display: grid; gap: 0.8rem; margin-top: 2rem; }
-.prev-next a { display: block; background: var(--brown-band); color: #fff; border-radius: 8px; padding: 1rem 1.2rem; font-weight: 700; }
+/* 前後の記事（元サイトのカスタムCSSどおり） */
+.prev-next { margin-top: 2rem; display: flex; flex-direction: row; gap: 10px; }
+.prev-next a { flex: 1; min-width: 0; background: #4a3728; border-radius: 8px; padding: 14px; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.prev-next a.next-post { justify-content: flex-end; text-align: right; }
 .prev-next a:hover { text-decoration: none; opacity: 0.92; }
+.prev-next-chevron { flex-shrink: 0; font-size: 26px; color: #f3e9dc; line-height: 1; display: inline-flex; }
+.prev-next-title { font-size: 17px; color: #f3e9dc; line-height: 1.5; }
 .breadcrumb { margin-top: 2rem; font-size: 0.88rem; color: var(--color-muted); }
 .breadcrumb a { color: var(--color-text-secondary); }
 .related-card { border: 1px solid var(--color-border); border-radius: 8px; padding: 1rem; margin-top: 1rem; }

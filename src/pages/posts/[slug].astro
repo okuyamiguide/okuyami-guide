@@ -72,9 +72,16 @@ const readingTime = getReadingTime(post.data.content);
 const tags = post.data.terms?.tag ?? [];
 const categories = post.data.terms?.category ?? [];
 const { entries: allPosts } = await getEmDashCollection("posts", { orderBy: { published_at: "asc" }, limit: 100 });
-const idx = allPosts.findIndex((p) => p.id === post.id);
-const prevPost = idx > 0 ? allPosts[idx - 1] : null;
-const nextPost = idx >= 0 && idx < allPosts.length - 1 ? allPosts[idx + 1] : null;
+// 元サイトの前後記事は公開日順ではなく、WordPress側で並べ替えた順序
+// (menu_order)で決まっていたため、その順序を再現する。
+const POST_ORDER = ["siranaihoken","sakinikimeru","byouinkara","sougisyatonoyaritori","jitakude","kasou","kougaku","okuyami","nenkin","souzokuzentai","zaisan","houjousouzoku","souzokumeyasu","syokeihi","sahou"];
+const orderedPosts = [...allPosts].sort((a, b) => {
+	const ia = POST_ORDER.indexOf(a.id); const ib = POST_ORDER.indexOf(b.id);
+	return (ia === -1 ? POST_ORDER.length : ia) - (ib === -1 ? POST_ORDER.length : ib);
+});
+const idx = orderedPosts.findIndex((p) => p.id === post.id);
+const prevPost = idx > 0 ? orderedPosts[idx - 1] : null;
+const nextPost = idx >= 0 && idx < orderedPosts.length - 1 ? orderedPosts[idx + 1] : null;
 const fmt = (d) => d ? `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}` : "";
 
 // Fetch a few extra recent posts in case the current post is among them.
@@ -181,8 +188,18 @@ const hasHeadings = (post.data.content ?? []).some(
 						</section>
 					)}
 					<nav class="prev-next" aria-label="前後の記事">
-						{prevPost && <a href={`/${prevPost.id}/`}>&lt; {prevPost.data.title}</a>}
-						{nextPost && <a href={`/${nextPost.id}/`}>{nextPost.data.title} &gt;</a>}
+						{prevPost && (
+							<a class="prev-post" href={`/${prevPost.id}/`} title={prevPost.data.title}>
+								<span class="prev-next-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span>
+								<span class="prev-next-title">{prevPost.data.title}</span>
+							</a>
+						)}
+						{nextPost && (
+							<a class="next-post" href={`/${nextPost.id}/`} title={nextPost.data.title}>
+								<span class="prev-next-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+								<span class="prev-next-title">{nextPost.data.title}</span>
+							</a>
+						)}
 					</nav>
 					<p class="breadcrumb"><a href="/">ホーム</a>{categories[0] && <> &gt; <a href={`/category/${categories[0].slug}/`}>{categories[0].label}</a></>}</p>
 					<section class="post-comments" aria-labelledby="comments-title">
