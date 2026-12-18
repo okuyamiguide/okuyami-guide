@@ -11,9 +11,18 @@ export const onRequest = defineMiddleware(async (context, next) => {
 	const type = response.headers.get("content-type") || "";
 	if (!type.includes("text/html")) return response;
 	const html = await response.text();
-	const rewritten = html
+	let rewritten = html
 		.replaceAll("https://okuyamiguide.com/wp-content/uploads/", "/media/files/")
 		.replaceAll("http://okuyamiguide.com/wp-content/uploads/", "/media/files/");
+	// 取り込みで落ちたアフィリエイトリンクのrel属性を元サイトどおり復活させる
+	rewritten = rewritten.replace(/<a\b([^>]*?)>/gi, (tag, attrs) => {
+		if (/\brel=/.test(attrs)) return tag;
+		const href = (attrs.match(/href="([^"]*)"/) || [])[1] || "";
+		if (/hb\.afl\.rakuten\.co\.jp|yahoo\.jp\//.test(href))
+			return `<a rel="nofollow sponsored noopener"${attrs}>`;
+		if (/px\.a8\.net/.test(href)) return `<a rel="nofollow"${attrs}>`;
+		return tag;
+	});
 	return new Response(rewritten, {
 		status: response.status,
 		headers: response.headers,
