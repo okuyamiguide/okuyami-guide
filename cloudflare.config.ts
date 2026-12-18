@@ -19,6 +19,7 @@ export default defineConfig({
 		env: {
 			DB: bindings.d1({
 				name: "okuyami-guide",
+				id: "17859bf5-f287-4c6f-8d1f-1631cc9805f9",
 			}),
 			MEDIA: bindings.r2({
 				name: "my-emdash-media",
