@@ -82,7 +82,7 @@ a:where(:not([class*="emdash"])):hover { text-decoration: underline; }
 	.menu-band a { padding: 0.75rem; border-top: 1px solid rgb(255 255 255 / 0.15); }
 }
 .sidebar { display: grid; gap: 1.2rem; }
-.side-box { background: var(--cream); border: 1px solid var(--color-border); border-radius: 8px; padding: 1rem 1.1rem; }
+.side-box { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 8px; padding: 1rem 1.1rem; }
 .side-box h2 { font-size: 1rem; color: var(--brown-band); margin-bottom: 0.7rem; }
 .side-search { display: flex; gap: 0.4rem; }
 .side-search input { flex: 1; min-width: 0; padding: 0.55rem 0.7rem; border: 1px solid var(--color-border); border-radius: 4px; font: inherit; background: #fff; }
