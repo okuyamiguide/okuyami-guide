@@ -567,3 +567,7 @@ body .site-footer .site-footer__icon { display: block; flex: none; }
   border-radius: 10px;
   padding: 20px 24px;
   margin-bottom: 20px;}
+
+/* 画像の周りの四角い枠線を消す（2026-12-18 ユーザー希望） */
+:root { --color-media-outline: transparent; }
+img { border: none !important; outline: none !important; box-shadow: none !important; }
