@@ -243,6 +243,99 @@ const year = new Date().getFullYear();
 			</div>
 		</footer>
 
+		{/* スマホ用下部固定アイコンメニュー（Cocoonのモバイルフッターメニュー再現） */}
+		<div class="mobile-footer-menu" aria-label="モバイルメニュー">
+			<a class="mfm-btn" href="/">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+				<span>ホーム</span>
+			</a>
+			<button class="mfm-btn" type="button" data-mfm-open="menu" aria-expanded="false" aria-controls="mfm-panel-menu">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+				<span>メニュー</span>
+			</button>
+			<button class="mfm-btn" type="button" data-mfm-open="sidebar" aria-expanded="false" aria-controls="mfm-panel-sidebar">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg>
+				<span>サイドバー</span>
+			</button>
+			<button class="mfm-btn" type="button" data-mfm-open="search" aria-expanded="false" aria-controls="mfm-panel-search">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+				<span>検索</span>
+			</button>
+		</div>
+		<div class="mfm-overlay" id="mfm-overlay" hidden></div>
+		<section class="mfm-panel" id="mfm-panel-menu" aria-label="メニュー" hidden>
+			<div class="mfm-panel__head"><h2>メニュー</h2><button class="mfm-close" type="button" aria-label="閉じる">×</button></div>
+			<ul class="mfm-nav">
+				{NAV.map((item)=>(<li><a href={item.url}>{item.label}</a></li>))}
+			</ul>
+		</section>
+		<section class="mfm-panel" id="mfm-panel-sidebar" aria-label="サイドバー" hidden>
+			<div class="mfm-panel__head"><h2>サイドバー</h2><button class="mfm-close" type="button" aria-label="閉じる">×</button></div>
+			<section class="side-box"><h2>お知らせ</h2>
+				<ul class="side-list side-news">
+				{sideNews.map((p:any)=>(<li><time>{fmtDate(p.data.publishedAt)}</time><a href={`/${p.id}/`}>{p.data.title}</a></li>))}
+				<li><time>2026/11/22</time><span>ブログ公開開始</span></li>
+				</ul></section>
+			<section class="side-box"><h2>カテゴリー一覧</h2>
+				<ul class="side-list side-cat">
+				{sideCats.map((c:any)=>(<li><a href={`/category/${c.slug}/`}>{c.label}</a>{c.slug==="sougikasou" && <span class="new-badge">NEW</span>}<span class="dots"></span><span class="count">{c.count}件</span></li>))}
+				</ul></section>
+			<div class="note-box"><a class="note-banner" href="/note/">note.com 近日公開</a></div>
+		</section>
+		<section class="mfm-panel" id="mfm-panel-search" aria-label="検索" hidden>
+			<div class="mfm-panel__head"><h2>検索</h2><button class="mfm-close" type="button" aria-label="閉じる">×</button></div>
+			<form class="side-search mfm-search" action="/search" method="get" role="search">
+				<input type="search" name="q" placeholder="サイト内を検索" aria-label="サイト内を検索" />
+				<button type="submit" aria-label="検索"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
+			</form>
+		</section>
+		<script is:inline>
+			(function () {
+				var overlay = document.getElementById("mfm-overlay");
+				var buttons = Array.from(document.querySelectorAll("[data-mfm-open]"));
+				var panels = {};
+				buttons.forEach(function (btn) {
+					panels[btn.dataset.mfmOpen] = document.getElementById("mfm-panel-" + btn.dataset.mfmOpen);
+				});
+				var openName = null;
+				function close() {
+					Object.values(panels).forEach(function (p) { if (p) p.hidden = true; });
+					buttons.forEach(function (b) { b.setAttribute("aria-expanded", "false"); b.classList.remove("is-open"); });
+					if (overlay) overlay.hidden = true;
+					document.body.classList.remove("mfm-locked");
+					openName = null;
+				}
+				function open(name, btn) {
+					close();
+					var panel = panels[name];
+					if (!panel) return;
+					panel.hidden = false;
+					if (overlay) overlay.hidden = false;
+					btn.setAttribute("aria-expanded", "true");
+					btn.classList.add("is-open");
+					document.body.classList.add("mfm-locked");
+					openName = name;
+					if (name === "search") {
+						var input = panel.querySelector("input[type='search']");
+						if (input) setTimeout(function () { input.focus(); }, 50);
+					}
+				}
+				buttons.forEach(function (btn) {
+					btn.addEventListener("click", function () {
+						if (openName === btn.dataset.mfmOpen) close();
+						else open(btn.dataset.mfmOpen, btn);
+					});
+				});
+				document.querySelectorAll(".mfm-close").forEach(function (b) {
+					b.addEventListener("click", close);
+				});
+				if (overlay) overlay.addEventListener("click", close);
+				document.addEventListener("keydown", function (e) {
+					if (e.key === "Escape" && openName) close();
+				});
+			})();
+		</script>
+
 		<script>
 			// Theme switcher
 			const themeBtns =

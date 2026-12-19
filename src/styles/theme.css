@@ -746,3 +746,63 @@ html, body { overflow-x: clip; }
 	.post-header__title, .page__title { font-size: 1.25rem; }
 	.mobile-pr__row { gap: 8px; }
 }
+
+/* スマホ用下部固定アイコンメニュー（Cocoonのモバイルフッターメニュー再現） */
+.mobile-footer-menu, .mfm-panel, .mfm-overlay { display: none; }
+@media (max-width: 768px) {
+	/* 下部バーと役割が重なるため、ヘッダーのメニュー帯はスマホでは出さない */
+	.menu-band { display: none; }
+	body { padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px)); }
+	body.mfm-locked { overflow: hidden; }
+	.mobile-footer-menu {
+		display: grid; grid-template-columns: repeat(4, 1fr);
+		position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+		background: #fff; border-top: 1px solid #d8c6ae;
+		box-shadow: 0 -2px 10px rgb(59 42 31 / 0.14);
+		padding-bottom: env(safe-area-inset-bottom, 0px);
+	}
+	.mfm-btn {
+		display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+		min-height: 58px; padding: 6px 2px 4px;
+		background: none; border: 0; color: var(--brown-band);
+		font: inherit; font-size: 11px; line-height: 1.2; text-decoration: none; cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+	}
+	.mfm-btn svg { width: 22px; height: 22px; }
+	.mfm-btn.is-open { background: var(--color-bg); font-weight: 700; }
+	.mfm-overlay {
+		display: block; position: fixed; inset: 0; z-index: 91;
+		background: rgb(43 30 20 / 0.45);
+	}
+	.mfm-overlay[hidden] { display: none; }
+	.mfm-panel {
+		display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 92;
+		max-height: 78dvh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+		background: var(--color-bg); border-top: 1px solid #d8c6ae;
+		border-radius: 14px 14px 0 0; box-shadow: 0 -6px 24px rgb(59 42 31 / 0.25);
+		padding: 0.9rem 1rem calc(58px + 1rem + env(safe-area-inset-bottom, 0px));
+	}
+	.mfm-panel[hidden] { display: none; }
+	.mfm-panel__head {
+		display: flex; align-items: center; justify-content: space-between;
+		margin-bottom: 0.8rem; padding-bottom: 0.5rem; border-bottom: 1px solid #d8c6ae;
+	}
+	.mfm-panel__head h2 { font-size: 1.05rem; color: var(--brown-band); }
+	.mfm-close {
+		width: 40px; height: 40px; display: grid; place-items: center;
+		background: #fff; border: 1px solid #d8c6ae; border-radius: 50%;
+		color: var(--brown-band); font-size: 22px; line-height: 1; cursor: pointer;
+	}
+	.mfm-nav { list-style: none; margin: 0; padding: 0; background: #fff; border-radius: 8px; overflow: hidden; }
+	.mfm-nav li + li { border-top: 1px solid #eadfcd; }
+	.mfm-nav a {
+		display: block; padding: 0.95rem 1rem; color: var(--brown-band);
+		font-size: 1rem; text-decoration: none;
+	}
+	.mfm-nav a:active { background: var(--color-bg); }
+	.mfm-panel .side-box { margin-bottom: 1rem; }
+	.mfm-panel .note-box { margin-bottom: 0.2rem; }
+	.mfm-search input { font-size: 16px; }
+	/* 下部バーに隠れないよう「トップへ戻る」を上げる */
+	.to-top { bottom: calc(58px + 0.75rem + env(safe-area-inset-bottom, 0px)); }
+}
