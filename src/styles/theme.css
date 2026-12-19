@@ -812,3 +812,20 @@ html, body { overflow-x: clip; }
 @media (max-width: 1024px) {
 	.sidebar .side-pr { display: none; }
 }
+
+/* スマホ表示の追加修正（2026-12-19 ユーザー確認） */
+@media (max-width: 768px) {
+	/* 本文下に流れ表示されるサイドバーは出さない。
+	   下部固定アイコンメニューの「サイドバー」パネルから見る形にする。
+	   広告コード自体はHTML内にそのまま残し、表示だけを消す */
+	.layout > .sidebar { display: none; }
+
+	/* フッター：「サイトメニュー」の横に「運営情報」を置く2カラムにして縦を縮める */
+	.site-footer__cols {
+		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+		gap: 1rem;
+		margin-top: 0.9rem;
+	}
+	.site-footer__cols h2 { margin-bottom: 0.4rem; }
+	.site-footer__links a { padding: 0.42rem 0.1rem; font-size: 0.88rem; }
+}
