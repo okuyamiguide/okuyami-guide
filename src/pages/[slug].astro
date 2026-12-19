@@ -3,9 +3,13 @@ import { getEmDashEntry, decodeSlug } from "emdash";
 const slug = decodeSlug(Astro.params.slug);
 const RESERVED = new Set(["posts","pages","category","tag","search","rss.xml","404","_emdash","wp-content"]);
 if (!slug || RESERVED.has(slug)) return Astro.rewrite("/404");
+// 下書きプレビューの署名トークンをリライト先にも引き継ぐ
+// （落とすと下書き本文が表示されない）
+const preview = Astro.url.searchParams.get("_preview");
+const query = preview ? `?via=root&_preview=${encodeURIComponent(preview)}` : "?via=root";
 const post = await getEmDashEntry("posts", slug);
-if (post.entry) return Astro.rewrite(`/posts/${slug}?via=root`);
+if (post.entry) return Astro.rewrite(`/posts/${slug}${query}`);
 const page = await getEmDashEntry("pages", slug);
-if (page.entry) return Astro.rewrite(`/pages/${slug}?via=root`);
+if (page.entry) return Astro.rewrite(`/pages/${slug}${query}`);
 return Astro.rewrite("/404");
 ---
