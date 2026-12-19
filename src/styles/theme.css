@@ -806,3 +806,9 @@ html, body { overflow-x: clip; }
 	/* 下部バーに隠れないよう「トップへ戻る」を上げる */
 	.to-top { bottom: calc(58px + 0.75rem + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* スマホ・タブレット（1024px以下）ではサイドバーのPR広告を表示しない（元サイトの設定） */
+/* 広告コード自体はそのまま残し、表示だけを消す。本文内・スマホ用PRは対象外 */
+@media (max-width: 1024px) {
+	.sidebar .side-pr { display: none; }
+}
