@@ -56,7 +56,7 @@ const filteredPosts = posts.map((post) => ({
 }));
 ---
 
-<Base title={`${term.label} posts`} description={`記事一覧 in ${term.label}`}>
+<Base title={`${term.label}の記事一覧`} description={`${term.label}の記事一覧です。`}>
 	<header class="band intro">
 		<div class="frame archive-intro">
 			<div class="archive-intro__text">
@@ -110,15 +110,15 @@ const filteredPosts = posts.map((post) => ({
 						</h2>
 						<p class="empty-state__text">
 							{cursor
-								? "This page is past the last post."
-								: `No posts have been filed under ${term.label} so far.`}
+								? "最後の記事より先のページです。"
+								: "このカテゴリーの記事はまだありません。"}
 						</p>
 						<div class="empty-state__actions">
 							<a
 								href={cursor ? `/category/${term.slug}` : "/posts"}
 								class="btn btn--ghost"
 							>
-								{cursor ? "Back to the first page" : "Browse all posts"}
+								{cursor ? "最初のページへ戻る" : "記事一覧を見る"}
 							</a>
 						</div>
 					</div>

@@ -24,7 +24,7 @@ const dateFormats = (g[DATE_FORMATS_KEY] ??= new Map()) as Map<string, Intl.Date
 /** Formats a date in the site's locale, or in US English without one. */
 export function formatDate(date: Date, month: "long" | "short"): string {
 	if (Number.isNaN(date.getTime())) return "Invalid Date";
-	const locale = getSiteLocale() ?? "en-US";
+	const locale = getSiteLocale() ?? "ja-JP";
 	const key = `${locale}:${month}`;
 	let format = dateFormats.get(key);
 	if (!format) {

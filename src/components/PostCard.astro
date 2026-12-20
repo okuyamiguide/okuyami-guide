@@ -28,7 +28,7 @@ const {
 const Heading = `h${headingLevel}` as const;
 const href = `/${post.id}/`;
 const titleId = `post-${variant}-${post.id}`;
-const title = post.data.title || "Untitled";
+const title = post.data.title || "無題";
 const publishedAt = post.data.publishedAt ?? null;
 const readingTime = formatReadingTime(getReadingTime(post.data.content));
 const bylines = post.data.bylines ?? [];
@@ -83,7 +83,7 @@ const sizes = {
 			{
 				variant === "feature" && (
 					<span class="post__cta arrow-link" aria-hidden="true">
-						Read article
+						記事を読む
 						<svg
 							viewBox="0 0 24 24"
 							fill="none"

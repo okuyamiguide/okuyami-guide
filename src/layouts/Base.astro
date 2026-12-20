@@ -121,7 +121,7 @@ function navCurrent(url: string): "page" | "true" | undefined {
 	return undefined;
 }
 
-const lang = getSiteLocale() ?? "en";
+const lang = getSiteLocale() ?? "ja";
 const monogram = [...siteTitle.trim()][0]?.toUpperCase() ?? "";
 const year = new Date().getFullYear();
 ---
@@ -157,7 +157,7 @@ const year = new Date().getFullYear();
 	</head>
 	<body>
 		<EmDashBodyStart page={pageCtx} />
-		<a href="#main" class="skip-link">Skip to content</a>
+		<a href="#main" class="skip-link">本文へ移動</a>
 		<header class="site-header">
 			<div class="header-band">
 				<a href="/" class="brand"><span class="brand__name">{siteTitle}</span></a>
