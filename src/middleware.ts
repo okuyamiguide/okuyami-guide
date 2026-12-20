@@ -34,6 +34,16 @@ export const onRequest = defineMiddleware(async (context, next) => {
 		if (!/\btarget=/.test(attrs)) add += ' target="_blank"';
 		return add ? `<a${add}${attrs}>` : tag;
 	});
+	// 元々マーカーしていた2か所（移行で指定が落ちた分）を、要点ボックスと同じ色で戻す
+	rewritten = rewritten
+		.replace(
+			"<strong>葬儀社だけは、事前に決めておいてください。</strong>",
+			'<strong class="marker-original">葬儀社だけは、事前に決めておいてください。</strong>',
+		)
+		.replace(
+			"<strong>「法定相続情報一覧図」はこの書類の束を一枚に集約</strong>",
+			'<strong class="marker-original">「法定相続情報一覧図」はこの書類の束を一枚に集約</strong>',
+		);
 	return new Response(rewritten, {
 		status: response.status,
 		headers: response.headers,

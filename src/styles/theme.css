@@ -51,6 +51,8 @@
 body { background: var(--color-bg); font-family: var(--font-body); font-size: var(--font-size-base); font-weight: 500; line-height: 1.8; -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; }
 /* 太字の強調をはっきりさせる（800＋濃茶。マーカーは2026-12-20に外した） */
 .prose :is(p, li, td, th, blockquote) :is(strong, b) { font-weight: 800; color: var(--brown-dark); }
+/* 元々マーカーしていた2か所だけ（要点ボックスと同じ色） */
+.prose strong.marker-original { background: linear-gradient(transparent 60%, #f1d9bd 60%); }
 body::before { display: none; }
 a:where(:not([class*="emdash"])) { color: var(--link-blue); text-decoration: none; }
 a:where(:not([class*="emdash"])):hover { text-decoration: underline; }
