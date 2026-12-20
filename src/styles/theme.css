@@ -678,7 +678,8 @@ html, body { overflow-x: clip; }
 	.menu-band a { padding: 0.7rem; font-size: 0.95rem; }
 
 	/* 本文 */
-	.prose { font-size: 1rem; line-height: 1.85; }
+	/* 本文は標準の太さ（見本B、2026-12-20 ユーザー選択） */
+	.prose { font-size: 1rem; line-height: 1.85; font-weight: 400; }
 	.prose > * + * { margin-block-start: 1.2em; }
 	.prose h2 { font-size: 1.15rem; padding: 0.55rem 0.8rem; margin-block-start: 2em; }
 	.prose h3 { font-size: 17px; padding: 10px 12px; }
