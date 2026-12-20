@@ -43,7 +43,7 @@ const sizes = {
 
 <article class:list={["post", `post--${variant}`]}>
 	<a href={href} class="post__media" tabindex="-1" aria-hidden="true">
-		{categoryLabel && <span class="post__cat-label">{categoryLabel}</span>}
+		{/* アイキャッチ上にカテゴリー名を重ねない（2026-12-20 ユーザー希望） */}
 		{
 			post.data.featured_image ? (
 				<div class="post__image" {...post.edit.featured_image}>
