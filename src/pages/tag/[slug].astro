@@ -17,7 +17,7 @@ const termsResult = await getTaxonomyTermsWithCacheHint("tag", {
 // 保存されているため、デコード済みスラッグとエンコード済みスラッグの両方で照合する。
 const term = slug
 	? termsResult.data.find(
-			(item) => item.slug === slug || item.slug === encodeURIComponent(slug),
+			(item) => item.slug === slug || item.slug.toLowerCase() === encodeURIComponent(slug).toLowerCase(),
 		)
 	: null;
 
