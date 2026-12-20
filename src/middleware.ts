@@ -18,14 +18,21 @@ export const onRequest = defineMiddleware(async (context, next) => {
 	let rewritten = html
 		.replaceAll("https://okuyamiguide.com/wp-content/uploads/", "/media/files/")
 		.replaceAll("http://okuyamiguide.com/wp-content/uploads/", "/media/files/");
-	// 取り込みで落ちたアフィリエイトリンクのrel属性を元サイトどおり復活させる
+	// 取り込みで落ちたアフィリエイトリンクのrel属性を元サイトどおり復活させる。
+	// あわせて、広告を押してもサイトに戻れるよう新しいタブで開く（2026-12-20 ユーザー希望）。
+	// リンク先URLと計測用画像は変更しない。noreferrerは計測に影響しうるため付けない。
 	rewritten = rewritten.replace(/<a\b([^>]*?)>/gi, (tag, attrs) => {
-		if (/\brel=/.test(attrs)) return tag;
 		const href = (attrs.match(/href="([^"]*)"/) || [])[1] || "";
-		if (/hb\.afl\.rakuten\.co\.jp|yahoo\.jp\//.test(href))
-			return `<a rel="nofollow sponsored noopener"${attrs}>`;
-		if (/px\.a8\.net/.test(href)) return `<a rel="nofollow"${attrs}>`;
-		return tag;
+		const isRakutenYahoo = /hb\.afl\.rakuten\.co\.jp|yahoo\.jp\//.test(href);
+		const isA8 = /px\.a8\.net/.test(href);
+		if (!isRakutenYahoo && !isA8) return tag;
+		let add = "";
+		if (!/\brel=/.test(attrs))
+			add += isRakutenYahoo
+				? ' rel="nofollow sponsored noopener"'
+				: ' rel="nofollow"';
+		if (!/\btarget=/.test(attrs)) add += ' target="_blank"';
+		return add ? `<a${add}${attrs}>` : tag;
 	});
 	return new Response(rewritten, {
 		status: response.status,
