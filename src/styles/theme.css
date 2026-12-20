@@ -51,6 +51,9 @@
 body { background: var(--color-bg); font-family: var(--font-body); font-size: var(--font-size-base); font-weight: 500; line-height: 1.8; -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; }
 /* 太字の強調をはっきりさせる（800＋濃茶。マーカーは2026-12-20に外した） */
 .prose :is(p, li, td, th, blockquote) :is(strong, b) { font-weight: 800; color: var(--brown-dark); }
+/* 本文中のリンクは青字＋下線で、リンクだと分かるようにする（太字リンクも含む） */
+.prose :is(p, li, td, th, blockquote) a:not([class]) { color: var(--link-blue); text-decoration: underline; text-underline-offset: 0.15em; }
+.prose :is(p, li, td, th, blockquote) a:not([class]) :is(strong, b) { color: inherit; }
 /* 元々マーカーしていた2か所だけ（要点ボックスと同じ色） */
 .prose strong.marker-original { background: linear-gradient(transparent 60%, #f1d9bd 60%); }
 body::before { display: none; }
