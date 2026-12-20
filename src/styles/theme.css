@@ -713,12 +713,13 @@ html, body { overflow-x: clip; }
 	.side-search input { font-size: 16px; }
 	.note-box { padding: 14px 16px; }
 
-	/* 前後記事：縦積み */
-	.prev-next { flex-direction: column; }
-	.prev-next a { padding: 12px; }
-	.prev-next a.next-post { justify-content: flex-end; }
-	.prev-next-title { font-size: 15px; }
+	/* 前後記事：横並びで各半分。タイトルは3行で省略して縦に伸びないようにする */
+	.prev-next { flex-direction: row; gap: 8px; }
+	.prev-next a { flex: 0 1 calc(50% - 4px); padding: 10px; gap: 6px; }
+	.prev-next a.next-post { justify-content: flex-end; margin-left: auto; }
+	.prev-next-title { font-size: 13.5px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 	.prev-next-chevron { font-size: 20px; }
+	.prev-next-chevron svg { width: 18px; height: 18px; }
 	.related-card { padding: 0.8rem; }
 	.cat-tag-row { margin-top: 1.4rem; }
 
