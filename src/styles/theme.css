@@ -49,8 +49,8 @@
 	--page-bg: #ffffff;
 }
 body { background: var(--color-bg); font-family: var(--font-body); font-size: var(--font-size-base); font-weight: 500; line-height: 1.8; -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; }
-/* 太字の強調をはっきりさせる（本文500に対して800＋濃茶＋マーカー風の下線） */
-.prose :is(p, li, td, th, blockquote) :is(strong, b) { font-weight: 800; color: var(--brown-dark); background: linear-gradient(transparent 65%, #f1d9bd 65%); }
+/* 太字の強調をはっきりさせる（800＋濃茶。マーカーは2026-12-20に外した） */
+.prose :is(p, li, td, th, blockquote) :is(strong, b) { font-weight: 800; color: var(--brown-dark); }
 body::before { display: none; }
 a:where(:not([class*="emdash"])) { color: var(--link-blue); text-decoration: none; }
 a:where(:not([class*="emdash"])):hover { text-decoration: underline; }
@@ -333,7 +333,7 @@ body .site-footer .site-footer__icon { display: block; flex: none; }
   background: #a67c5b;
   border-radius: 50%;}
 .yoten-box strong {font-weight: bold;
-  background: linear-gradient(transparent 60%, #f1d9bd 60%);}
+  background: none !important;}
 .yoten-box .yoten-note {margin: 0;
   padding: 0 1.2em 1em;
   font-size: 0.85em;
