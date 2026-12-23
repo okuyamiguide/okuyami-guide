@@ -56,7 +56,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
 	);
 	rewritten = rewritten
 		.replace(/】[⓪①-⑳㉑-㊿]/g, "】")
-		.replace(/>([⓪①-⑳㉑-㊿])(?=[^<])/g, ">")
+		// 段落先頭の「⓪でお伝えしたとおり」のような本文中の番号参照は外さない
+		.replace(/>([⓪①-⑳㉑-㊿])(?=[^<でにはをのともへ、。])/g, ">")
 		.replace(/「[⓪①-⑳㉑-㊿]/g, "「");
 	rewritten = rewritten.replace(
 		/(<span class="toc-num">)\u0000(\d+)\u0000(<\/span>)/g,
