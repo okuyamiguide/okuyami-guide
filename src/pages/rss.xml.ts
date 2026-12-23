@@ -19,7 +19,10 @@ export const GET: APIRoute = async ({ site, url }) => {
 			const pubDate = post.data.publishedAt.toUTCString();
 
 			const postUrl = new URL(`/${post.id}/`, siteUrl).href;
-			const title = escapeXml(post.data.title || "無題");
+			// 記事タイトルから丸数字を外す（目次の番号だけ残す方針）
+			const title = escapeXml(
+				(post.data.title || "無題").replace(/】[⓪①-⑳㉑-㊿]/g, "】"),
+			);
 			const description = escapeXml(post.data.excerpt || "");
 
 			return `    <item>
