@@ -205,6 +205,7 @@ const hasHeadings = (post.data.content ?? []).some(
 					<p class="breadcrumb"><a href="/">ホーム</a>{categories[0] && <> &gt; <a href={`/category/${categories[0].slug}/`}>{categories[0].label}</a></>}</p>
 					<section class="post-comments" aria-labelledby="comments-title">
 						<h2 id="comments-title" class="eyebrow">コメント</h2>
+						<p class="comment-note">コメントは承認後に表示されます。</p>
 						<Comments collection="posts" contentId={post.data.id} threaded />
 						<CommentForm collection="posts" contentId={post.data.id} />
 					</section>

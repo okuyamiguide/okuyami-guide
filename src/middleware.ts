@@ -63,6 +63,17 @@ export const onRequest = defineMiddleware(async (context, next) => {
 		/(<span class="toc-num">)\u0000(\d+)\u0000(<\/span>)/g,
 		(_all, open, i, close) => `${open}${tocNums[Number(i)]}${close}`,
 	);
+	// コメント欄の英語表示を日本語にする
+	rewritten = rewritten
+		.replaceAll("No comments yet", "まだコメントはありません")
+		.replaceAll(
+			'data-labels="{&quot;name&quot;:&quot;Name&quot;,&quot;email&quot;:&quot;Email&quot;,&quot;comment&quot;:&quot;Comment&quot;,&quot;submit&quot;:&quot;Post Comment&quot;,&quot;submitting&quot;:&quot;Submitting...&quot;,&quot;published&quot;:&quot;Comment published&quot;,&quot;pending&quot;:&quot;Comment submitted for review&quot;,&quot;networkError&quot;:&quot;Network error. Please try again.&quot;}"',
+			'data-labels="{&quot;name&quot;:&quot;名前&quot;,&quot;email&quot;:&quot;メールアドレス&quot;,&quot;comment&quot;:&quot;コメント&quot;,&quot;submit&quot;:&quot;コメントを送信&quot;,&quot;submitting&quot;:&quot;送信中…&quot;,&quot;published&quot;:&quot;コメントが表示されました&quot;,&quot;pending&quot;:&quot;コメントを受け付けました。承認後に表示されます。&quot;,&quot;networkError&quot;:&quot;通信エラーです。もう一度お試しください。&quot;}"',
+		)
+		.replace(/(ec-comment-form-field[^>]*><span[^>]*>)Name(<\/span>)/g, "$1名前$2")
+		.replace(/(ec-comment-form-field[^>]*><span[^>]*>)Email(<\/span>)/g, "$1メールアドレス$2")
+		.replace(/(ec-comment-form-field[^>]*><span[^>]*>)Comment(<\/span>)/g, "$1コメント$2")
+		.replace(/(ec-comment-form-submit[^>]*>)Post Comment(<\/button>)/g, "$1コメントを送信$2");
 	return new Response(rewritten, {
 		status: response.status,
 		headers: response.headers,
