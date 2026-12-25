@@ -75,7 +75,7 @@ const categories = post.data.terms?.category ?? [];
 const { entries: allPosts } = await getEmDashCollection("posts", { orderBy: { published_at: "asc" }, limit: 100 });
 // 元サイトの前後記事は公開日順ではなく、WordPress側で並べ替えた順序
 // (menu_order)で決まっていたため、その順序を再現する。
-const POST_ORDER = ["siranaihoken","sakinikimeru","byouinkara","sougisyatonoyaritori","jitakude","kasou","kougaku","okuyami","nenkin","souzokuzentai","zaisan","houjousouzoku","souzokumeyasu","syokeihi","kouikikouhu","sahou"];
+const POST_ORDER = ["siranaihoken","sakinikimeru","byouinkara","sougisyatonoyaritori","jitakude","kasou","sahou","kougaku","okuyami","nenkin","souzokuzentai","zaisan","houjousouzoku","souzokumeyasu","syokeihi","kouikikouhu"];
 const orderedPosts = [...allPosts].sort((a, b) => {
 	const ia = POST_ORDER.indexOf(a.id); const ib = POST_ORDER.indexOf(b.id);
 	return (ia === -1 ? POST_ORDER.length : ia) - (ib === -1 ? POST_ORDER.length : ib);
