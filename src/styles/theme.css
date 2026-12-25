@@ -187,7 +187,16 @@ a:where(:not([class*="emdash"])):hover { text-decoration: underline; }
 .prev-next-title { font-size: 17px; color: #f3e9dc; line-height: 1.5; }
 .breadcrumb { margin-top: 2rem; font-size: 0.88rem; color: var(--color-muted); }
 .breadcrumb a { color: var(--color-text-secondary); }
-.related-card { border: 1px solid var(--color-border); border-radius: 8px; padding: 1rem; margin-top: 1rem; }
+.related-card { border: 1px solid var(--color-border); border-radius: 8px; padding: 0.6rem; margin-top: 0.7rem; }
+.related-card .post--row { gap: 0.8rem; }
+.related-card .post__media { flex: 0 0 160px; max-width: 160px; }
+.related-card .post__title { font-size: 0.98rem; line-height: 1.45; }
+.related-card .post__excerpt { font-size: 0.82rem; line-height: 1.55; -webkit-line-clamp: 2; }
+.related-card .post__meta, .related-card .post__footer { font-size: 0.78rem; }
+@media (max-width: 640px) {
+	.related-card .post--row { flex-direction: row; }
+	.related-card .post__media { flex: 0 0 110px; max-width: 110px; width: 110px; }
+}
 .to-top { position: fixed; right: 1rem; bottom: 1rem; z-index: 60; width: 48px; height: 48px; display: grid; place-items: center; background: #fff; border: 1px solid var(--color-border); border-radius: 8px; color: var(--brown-band); font-size: 1.2rem; box-shadow: 0 2px 8px rgb(0 0 0 / 0.12); }
 .eyebrow { font-family: var(--font-body); text-transform: none; letter-spacing: 0; color: var(--brown-band); font-weight: 700; }
 .chip { background: #fff; border: 1px solid var(--color-border-strong); box-shadow: none; border-radius: 4px; color: var(--brown-band); }

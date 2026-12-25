@@ -103,7 +103,7 @@ const otherPosts = allPosts
 	})
 	.filter((x) => x.score > 0)
 	.sort((a, b) => b.score - a.score)
-	.slice(0, 3)
+	.slice(0, 2)
 	.map((x) => x.p);
 
 // Single batched query for related-posts tags, rather than one
